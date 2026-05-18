@@ -1,3 +1,5 @@
+import { Card } from "@/components/ui/card";
+
 type Props = {
   label: string;
   value: number | string;
@@ -6,7 +8,7 @@ type Props = {
 
 export function StatCard({ label, value, accentColor }: Props) {
   return (
-    <div className="flex-1 bg-surface/70 backdrop-blur-sm border border-border-soft rounded-2xl px-3 py-3.5">
+    <Card className="flex-1 px-3 py-3.5">
       <div className="text-[10px] uppercase tracking-wider font-bold text-muted">
         {label}
       </div>
@@ -16,6 +18,6 @@ export function StatCard({ label, value, accentColor }: Props) {
       >
         {value}
       </div>
-    </div>
+    </Card>
   );
 }
