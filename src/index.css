@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is([data-theme="dark"] *));
 
 /* Dark palette (default) */
 :root {
@@ -17,6 +20,27 @@
   --accent2: #38c8e8;
   --accent3: #ff4b9b;
   --page-bg: #06101a;
+
+  /* shadcn semantic aliases → your palette */
+  --background: var(--bg);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --primary: var(--accent);
+  --primary-foreground: var(--bg);
+  --secondary: var(--surface2);
+  --secondary-foreground: var(--ink);
+  --muted-bg: var(--surface2);
+  --muted-foreground: var(--muted);
+  --accent-bg: var(--surface2);
+  --accent-foreground: var(--ink);
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --input: var(--border);
+  --ring: var(--accent);
+  --radius: 0.875rem;
 }
 
 /* Light palette */
@@ -36,10 +60,13 @@
   --accent2: #0aa3c4;
   --accent3: #e84a8d;
   --page-bg: #e6ecf3;
+
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
 }
 
-/* Map CSS vars → Tailwind theme (utility classes: bg-bg, text-ink, border-border-soft, etc.) */
-@theme {
+@theme inline {
+  /* keep your tokens */
   --color-bg: var(--bg);
   --color-bg2: var(--bg2);
   --color-surface: var(--surface);
@@ -56,6 +83,28 @@
   --color-accent3: var(--accent3);
   --color-page-bg: var(--page-bg);
 
+  /* shadcn utilities */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
   --font-brand: "Bebas Neue", sans-serif;
   --font-sans: "Inter", system-ui, sans-serif;
 }
@@ -65,7 +114,11 @@
 *::after {
   box-sizing: border-box;
 }
-html,
+html {
+  height: 100%;
+  margin: 0;
+  scrollbar-gutter: stable;
+}
 body,
 #root {
   height: 100%;
@@ -78,18 +131,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Button */
-.btn {
-  display: inline-block;
-  padding: 8px 16px;
-  background: var(--accent);
-  color: var(--bg);
-  border-radius: 12px;
-  font-weight: 700;
-  margin-right: 8px;
-}
-
-/* Hero */
 [data-theme="light"] .auth-photo {
   filter: brightness(0.95) contrast(1.15) saturate(0.7);
   opacity: 0.32;
