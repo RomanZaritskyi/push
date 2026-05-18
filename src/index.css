@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+/* Dark palette (default) */
+:root {
+  --bg: #0a1623;
+  --bg2: #0e1c2c;
+  --surface: #15263b;
+  --surface2: #1c3047;
+  --border: #243b55;
+  --border-soft: #1a2c42;
+  --ink: #ffffff;
+  --ink2: #dde6f0;
+  --muted: #8aa2bc;
+  --muted2: #5d7290;
+  --accent: #38c8e8;
+  --accent-dim: #1e6a86;
+  --accent2: #38c8e8;
+  --accent3: #ff4b9b;
+  --page-bg: #06101a;
+}
+
+/* Light palette */
+[data-theme="light"] {
+  --bg: #f6f8fb;
+  --bg2: #eef2f7;
+  --surface: #ffffff;
+  --surface2: #eef2f7;
+  --border: #cfd9e4;
+  --border-soft: #e3e9f0;
+  --ink: #0a1623;
+  --ink2: #1c2c44;
+  --muted: #5d7290;
+  --muted2: #9aabc0;
+  --accent: #0aa3c4;
+  --accent-dim: #0b758d;
+  --accent2: #0aa3c4;
+  --accent3: #e84a8d;
+  --page-bg: #e6ecf3;
+}
+
+/* Map CSS vars → Tailwind theme (utility classes: bg-bg, text-ink, border-border-soft, etc.) */
+@theme {
+  --color-bg: var(--bg);
+  --color-bg2: var(--bg2);
+  --color-surface: var(--surface);
+  --color-surface2: var(--surface2);
+  --color-border: var(--border);
+  --color-border-soft: var(--border-soft);
+  --color-ink: var(--ink);
+  --color-ink2: var(--ink2);
+  --color-muted: var(--muted);
+  --color-muted2: var(--muted2);
+  --color-accent: var(--accent);
+  --color-accent-dim: var(--accent-dim);
+  --color-accent2: var(--accent2);
+  --color-accent3: var(--accent3);
+  --color-page-bg: var(--page-bg);
+
+  --font-brand: "Bebas Neue", sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+body {
+  font-family: var(--font-sans);
+  background: var(--page-bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Button */
+.btn {
+  display: inline-block;
+  padding: 8px 16px;
+  background: var(--accent);
+  color: var(--bg);
+  border-radius: 12px;
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+/* Hero */
+[data-theme="light"] .auth-photo {
+  filter: brightness(0.95) contrast(1.15) saturate(0.7);
+  opacity: 0.32;
+  mix-blend-mode: multiply;
+}
+.auth-photo {
+  filter: invert(1) brightness(0.85) contrast(1.2) saturate(0.65);
+  opacity: 0.52;
+  mix-blend-mode: screen;
+}
